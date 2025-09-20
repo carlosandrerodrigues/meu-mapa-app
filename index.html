@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mapa de Localidades</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- Biblioteca para gerar PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Mapas de Localidades</h1>
+
+    <!-- Campo de busca -->
+    <input type="text" id="searchInput" placeholder="Digite o nome da localidade" onkeypress="handleEnter(event)">
+    <button onclick="searchLocation()">Pesquisar</button>
+
+    <!-- Lista de localidades -->
+    <h2>Localidades disponíveis</h2>
+    <ul id="locationList"></ul>
+
+    <!-- Botões gerais -->
+    <div class="buttons">
+      <button onclick="printAll()">Imprimir Todos</button>
+      <button onclick="generatePDF()">Gerar PDF de Todos</button>
+    </div>
+  </div>
+
+  <!-- Página de visualização do mapa -->
+  <div id="mapPage" class="hidden">
+    <button class="back-btn" onclick="goBack()">⬅ Voltar</button>
+    <h2 id="mapTitle"></h2>
+    <img id="mapImage" src="" alt="Mapa da localidade">
+    <div class="buttons">
+      <button onclick="printSingle()">Imprimir</button>
+      <button onclick="generateSingle()">Gerar PDF</button>
+    </div>
+  </div>
+
+  <script src="./scripts.js"></script>
+</body>
+</html>
